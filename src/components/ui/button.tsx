@@ -9,6 +9,7 @@ const buttonVariants = cva("btn", {
       primary: "btn-primary",
       gold: "btn-gold",
       ghost: "btn-ghost",
+      ghostLight: "btn-ghost-light",
       light: "btn-light",
     },
   },

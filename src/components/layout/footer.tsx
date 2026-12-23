@@ -1,17 +1,18 @@
 import { firm, nav, offices, services } from "@/lib/site";
+import { slugify } from "@/lib/utils";
 import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="bg-forest-deep text-[#e5f4ee]">
+    <footer className="relative z-10 bg-forest-deep text-[#e5f4ee]">
       <div className="container-site grid gap-10 py-16 md:grid-cols-2 xl:grid-cols-4">
         <div>
           <h2 className="font-[family-name:var(--font-cormorant)] text-3xl text-white">
             {firm.name}
           </h2>
           <p className="mt-4 max-w-xs text-sm leading-7 text-[#cfe4db]">
-            A multidisciplinary Pakistani law firm committed to integrity,
-            professionalism and dedication.
+            A Pakistani law firm committed to integrity, professionalism and
+            dedication.
           </p>
           <p className="mt-5 text-sm leading-7">
             <a href={firm.phoneHref} className="transition-colors hover:text-gold-soft">
@@ -47,7 +48,7 @@ export function Footer() {
             {services.slice(0, 6).map((service) => (
               <Link
                 key={service.title}
-                href={`/services#${service.title.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`}
+                href={`/services/${slugify(service.title)}`}
                 className="transition-colors duration-300 hover:text-gold-soft"
               >
                 {service.title}

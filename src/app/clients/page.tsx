@@ -1,5 +1,7 @@
+import { CommitmentSection } from "@/components/commitment-section";
 import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/motion/reveal";
+import FadeContent from "@/components/react-bits/FadeContent";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { firm, testimonials } from "@/lib/site";
 import type { Metadata } from "next";
@@ -18,60 +20,35 @@ export default function ClientsPage() {
         title="Clients & Reviews"
         description="Trusted by individuals, families, businesses, and overseas Pakistanis for dedicated representation and discreet legal counsel."
       />
-      <section className="section">
+      <CommitmentSection />
+      <section className="section pt-0">
         <div className="container-site">
-          <Reveal className="card grid gap-8 p-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-              <p className="eyebrow">Our Commitment</p>
-              <h2 className="display display-md mt-4">Why Clients Choose Us</h2>
-              <p className="lead mt-4">
-                One of the distinctive multidisciplinary law firms providing
-                superior legal counsel across Pakistan and for overseas clients.
-              </p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {[
-                ["Personalized Care", "Tailored case strategy for every client."],
-                ["Skilled Litigators", "Experienced across Civil & High Courts."],
-                ["Discreet Advice", "Strict privacy for sensitive matters."],
-              ].map(([title, copy]) => (
-                <div key={title} className="rounded-2xl bg-ivory p-5">
-                  <h3 className="font-semibold text-forest">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{copy}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <div className="mt-16">
-            <Reveal>
-              <p className="eyebrow">Client Testimonials</p>
-              <h2 className="display display-lg mt-4">Reviews From Our Clients</h2>
-            </Reveal>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {testimonials.map((item) => (
-                <article
-                  key={item.name}
-                  className="card p-7"
-                  dir={item.urdu ? "rtl" : "ltr"}
-                  lang={item.urdu ? "ur" : "en"}
-                >
-                  <p className="leading-8">“{item.quote}”</p>
-                  <div className="mt-6 border-t border-line pt-4">
-                    <h3 className="font-semibold text-forest">{item.name}</h3>
-                    <p className="text-sm text-sage">{item.meta}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <FadeContent>
+            <p className="eyebrow">Client Testimonials</p>
+            <h2 className="display display-lg mt-4">Reviews From Our Clients</h2>
+          </FadeContent>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {testimonials.map((item, index) => (
+              <FadeContent key={item.name} delay={index * 0.05}>
+                <SpotlightCard className="h-full p-7">
+                  <article
+                    dir={item.urdu ? "rtl" : "ltr"}
+                    lang={item.urdu ? "ur" : "en"}
+                  >
+                    <p className="leading-8">“{item.quote}”</p>
+                    <div className="mt-6 border-t border-line pt-4">
+                      <h3 className="font-semibold text-forest">{item.name}</h3>
+                      <p className="text-sm text-sage">{item.meta}</p>
+                    </div>
+                  </article>
+                </SpotlightCard>
+              </FadeContent>
+            ))}
           </div>
 
-          <Reveal className="mt-16 rounded-[28px] bg-forest p-8 text-white md:flex md:items-center md:justify-between">
+          <FadeContent className="mt-16 rounded-[28px] bg-forest p-8 text-white md:flex md:items-center md:justify-between">
             <div>
-              <p className="eyebrow text-gold-soft before:bg-gold">
-                Ready to Discuss Your Case?
-              </p>
-              <h2 className="display mt-4 text-4xl text-white">
+              <h2 className="display display-light text-4xl">
                 Speak With Our Legal Team Today
               </h2>
             </div>
@@ -79,11 +56,11 @@ export default function ClientsPage() {
               <Button asChild variant="light">
                 <Link href="/contact#contact-form">Book Consultation</Link>
               </Button>
-              <Button asChild variant="ghost" className="border-gold text-white hover:bg-white/10">
+              <Button asChild variant="ghostLight">
                 <a href={firm.phoneHref}>{firm.phone}</a>
               </Button>
             </div>
-          </Reveal>
+          </FadeContent>
         </div>
       </section>
     </>

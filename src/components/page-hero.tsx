@@ -1,4 +1,8 @@
-import { Reveal } from "@/components/motion/reveal";
+"use client";
+
+import BlurText from "@/components/react-bits/BlurText";
+import FadeContent from "@/components/react-bits/FadeContent";
+import { motion } from "framer-motion";
 
 export function PageHero({
   eyebrow,
@@ -10,14 +14,23 @@ export function PageHero({
   description: string;
 }) {
   return (
-    <section className="grain border-b border-line bg-[linear-gradient(180deg,#eef7f2, #f6f3ec)]">
-      <div className="container-site py-20">
-        <Reveal>
+    <section className="page-hero-blend grain relative overflow-hidden border-b border-line">
+      <div className="container-site relative py-20">
+        <FadeContent>
           <p className="eyebrow">{eyebrow}</p>
-          <h1 className="display display-lg mt-5 max-w-4xl">{title}</h1>
-          <p className="lead mt-5 max-w-2xl">{description}</p>
-        </Reveal>
+          <h1 className="display display-lg mt-5 max-w-4xl">
+            <BlurText text={title} trigger="load" className="display display-lg" />
+          </h1>
+          <motion.div
+            className="mt-6 h-px w-28 origin-left bg-gold"
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <p className="lead mt-6 max-w-2xl">{description}</p>
+        </FadeContent>
       </div>
+      <div className="page-hero-rule" />
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import { Float, useTexture } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 function Scales() {
@@ -60,13 +60,13 @@ function Medallion({ intro }: { intro: number }) {
   useFrame((state) => {
     if (!group.current) return;
     const t = state.clock.elapsedTime;
-    const targetY = THREE.MathUtils.lerp(Math.PI, Math.sin(t * 0.45) * 0.28, intro);
-    const targetX = THREE.MathUtils.lerp(0.6, Math.sin(t * 0.35) * 0.08, intro);
+    const targetY = THREE.MathUtils.lerp(0.55, Math.sin(t * 0.45) * 0.28, intro);
+    const targetX = THREE.MathUtils.lerp(0.18, Math.sin(t * 0.35) * 0.08, intro);
     group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetY, 0.08);
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, 0.08);
-    const scale = THREE.MathUtils.lerp(0.35, 1, intro);
+    const scale = THREE.MathUtils.lerp(0.72, 1, intro);
     group.current.scale.setScalar(
-      THREE.MathUtils.lerp(group.current.scale.x, scale, 0.08),
+      THREE.MathUtils.lerp(group.current.scale.x || 0.72, scale, 0.08),
     );
   });
 
@@ -77,7 +77,7 @@ function Medallion({ intro }: { intro: number }) {
           <cylinderGeometry args={[1.42, 1.42, 0.16, 80]} />
           <meshStandardMaterial color="#c4a46a" metalness={0.78} roughness={0.24} />
         </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[1.28, 1.28, 0.18, 80]} />
           <meshStandardMaterial color="#0b3b2d" metalness={0.35} roughness={0.4} />
         </mesh>
@@ -95,18 +95,46 @@ function Medallion({ intro }: { intro: number }) {
   );
 }
 
-export function LogoScene({ intro = 1 }: { intro?: number }) {
+function SceneLights() {
+  return (
+    <>
+      <ambientLight intensity={0.85} />
+      <directionalLight position={[4, 5, 6]} intensity={1.7} color="#fff6e4" />
+      <directionalLight position={[-4, -2, 3]} intensity={0.5} color="#9cd2bb" />
+      <spotLight position={[0, 4, 5]} intensity={1.2} angle={0.5} penumbra={0.8} />
+    </>
+  );
+}
+
+function ReadySignal({ onReady }: { onReady?: () => void }) {
+  useFrame(() => {
+    onReady?.();
+  });
+  return null;
+}
+
+export function LogoScene({
+  intro = 1,
+  onReady,
+}: {
+  intro?: number;
+  onReady?: () => void;
+}) {
   return (
     <Canvas
       camera={{ position: [0, 0, 4.4], fov: 38 }}
       dpr={[1, 1.8]}
       gl={{ antialias: true, alpha: true }}
+      style={{ width: "100%", height: "100%", background: "transparent" }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0);
+      }}
     >
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 5, 6]} intensity={1.6} color="#fff6e4" />
-      <directionalLight position={[-4, -2, 3]} intensity={0.45} color="#9cd2bb" />
-      <spotLight position={[0, 4, 5]} intensity={1.1} angle={0.5} penumbra={0.8} />
-      <Medallion intro={intro} />
+      <SceneLights />
+      <Suspense fallback={null}>
+        <Medallion intro={intro} />
+        <ReadySignal onReady={onReady} />
+      </Suspense>
     </Canvas>
   );
 }
@@ -117,10 +145,15 @@ export function HeroEmblem() {
       camera={{ position: [0, 0, 4.2], fov: 40 }}
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true }}
+      style={{ width: "100%", height: "100%", background: "transparent" }}
+      onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0);
+      }}
     >
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[3, 4, 5]} intensity={1.4} color="#fff4dc" />
-      <Medallion intro={1} />
+      <SceneLights />
+      <Suspense fallback={null}>
+        <Medallion intro={1} />
+      </Suspense>
     </Canvas>
   );
 }

@@ -1,7 +1,12 @@
 "use client";
 
+import { CommitmentSection } from "@/components/commitment-section";
 import { ContactForm } from "@/components/contact-form";
-import { Reveal, SplitHeading } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
+import BlurText from "@/components/react-bits/BlurText";
+import FadeContent from "@/components/react-bits/FadeContent";
+import Magnet from "@/components/react-bits/Magnet";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { faqs, firm, services, testimonials } from "@/lib/site";
 import { slugify } from "@/lib/utils";
@@ -42,34 +47,37 @@ export default function HomePage() {
         </div>
         <div className="container-site relative grid items-center gap-10 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
           <div>
-            <Reveal>
-              <p className="eyebrow text-gold-soft before:bg-gold">
-                Working With Excellent Attorneys
-              </p>
-            </Reveal>
-            <h1 className="display display-xl mt-6 text-white">
-              <SplitHeading
+            <h1 className="display display-xl display-light">
+              <BlurText
                 text={
                   lang === "ur"
                     ? "آپ کے قانونی حقوق۔ ہمارا عزم۔"
                     : "Your Legal Rights. Our Commitment."
                 }
+                trigger="load"
+                delay={70}
+                color="#f7f4ee"
+                className="display display-xl display-light"
               />
             </h1>
             <Reveal delay={0.15}>
               <p className="mt-6 max-w-xl text-lg leading-8 text-[#d7ebe3]">
-                Asma Law Associates is a multidisciplinary law firm committed to
+                Asma Law Associates is a Pakistani law firm committed to
                 expert legal solutions with integrity, professionalism, and
                 dedication across family, property, banking, civil, criminal,
                 cyber, and immigration law.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild variant="gold">
-                  <Link href="/contact#contact-form">Book a Consultation</Link>
-                </Button>
-                <Button asChild variant="ghost" className="border-white/20 text-white hover:bg-white/10">
-                  <Link href="/services">Explore Our Services</Link>
-                </Button>
+                <Magnet axis="x">
+                  <Button asChild variant="gold">
+                    <Link href="/contact#contact-form">Book a Consultation</Link>
+                  </Button>
+                </Magnet>
+                <Magnet axis="x">
+                  <Button asChild variant="ghostLight">
+                    <Link href="/services">Explore Our Services</Link>
+                  </Button>
+                </Magnet>
               </div>
               <div className="mt-10 flex flex-wrap gap-6 text-sm text-[#d7ebe3]">
                 <span className="inline-flex items-center gap-2">
@@ -85,16 +93,27 @@ export default function HomePage() {
           </div>
           <Reveal delay={0.2} className="relative mx-auto h-[340px] w-full max-w-[420px]">
             <div className="absolute inset-6 rounded-full bg-gold/10 blur-3xl" />
-            <HeroEmblem />
+            <Image
+              src="/logo.webp"
+              alt=""
+              width={240}
+              height={132}
+              className="absolute inset-0 m-auto h-auto w-[62%] object-contain"
+            />
+            <div className="absolute inset-0">
+              <HeroEmblem />
+            </div>
           </Reveal>
         </div>
       </section>
 
       <section className="section">
         <div className="container-site grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          <Reveal>
+          <FadeContent>
             <p className="eyebrow">Trusted Legal Counsel</p>
-            <h2 className="display display-lg mt-4">Welcome to Asma Law Associates</h2>
+            <h2 className="display display-lg mt-4">
+              <BlurText text="Welcome to Asma Law Associates" className="display display-lg" />
+            </h2>
             <p className="lead mt-5">
               Our experienced legal team combines deep statutory knowledge with
               practical courtroom advocacy to deliver decisive representation,
@@ -128,9 +147,9 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          </FadeContent>
           <Reveal delay={0.1}>
-            <article className="card overflow-hidden">
+            <SpotlightCard className="overflow-hidden">
               <Image
                 src="/advocate.webp"
                 alt="Advocate Asma Tanveer Randhawa"
@@ -154,7 +173,7 @@ export default function HomePage() {
                   </Link>
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           </Reveal>
         </div>
       </section>
@@ -162,10 +181,12 @@ export default function HomePage() {
       <section className="section bg-white">
         <div className="container-site">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <Reveal>
+            <FadeContent>
               <p className="eyebrow">We Offer a Broad Range</p>
-              <h2 className="display display-lg mt-4">Our Practice Areas</h2>
-            </Reveal>
+              <h2 className="display display-lg mt-4">
+                <BlurText text="Our Practice Areas" className="display display-lg" />
+              </h2>
+            </FadeContent>
             <p className="lead max-w-md">
               Specialized legal representation across 14 core practice areas for
               individuals, families, and enterprises.
@@ -173,20 +194,22 @@ export default function HomePage() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {services.slice(0, 6).map((service, index) => (
-              <Reveal key={service.title} delay={index * 0.05}>
-                <Link
-                  href={`/services#${slugify(service.title)}`}
-                  className="card flex h-full flex-col p-7"
-                >
-                  <h3 className="display text-[1.7rem]">{service.title}</h3>
-                  <p className="mt-3 flex-1 text-[15px] leading-7 text-muted">
-                    {service.summary}
-                  </p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage">
-                    Learn more <ArrowRight size={16} />
-                  </span>
-                </Link>
-              </Reveal>
+              <FadeContent key={service.title} delay={index * 0.05}>
+                <SpotlightCard className="h-full">
+                  <Link
+                    href={`/services/${slugify(service.title)}`}
+                    className="flex h-full flex-col p-7"
+                  >
+                    <h3 className="display text-[1.7rem]">{service.title}</h3>
+                    <p className="mt-3 flex-1 text-[15px] leading-7 text-muted">
+                      {service.summary}
+                    </p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage">
+                      Learn more <ArrowRight size={16} />
+                    </span>
+                  </Link>
+                </SpotlightCard>
+              </FadeContent>
             ))}
           </div>
           <div className="mt-10">
@@ -197,41 +220,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-site">
-          <Reveal className="card grid gap-8 p-8 lg:grid-cols-[0.9fr_1.1fr] lg:p-10">
-            <div>
-              <p className="eyebrow">Our Commitment</p>
-              <h2 className="display display-md mt-4">Why Clients Choose Us</h2>
-              <p className="lead mt-4">
-                One of the distinctive multidisciplinary law firms providing
-                superior legal counsel across Pakistan and for overseas clients.
-              </p>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {[
-                ["Personalized Care", "Tailored case strategy for every client."],
-                ["Skilled Litigators", "Experienced across Civil & High Courts."],
-                ["Discreet Advice", "Strict privacy for sensitive matters."],
-              ].map(([title, copy]) => (
-                <div key={title} className="rounded-2xl bg-ivory p-5">
-                  <h3 className="font-semibold text-forest">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{copy}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+      <CommitmentSection />
 
-          <div className="mt-16">
+      <section className="section pt-0">
+        <div className="container-site">
+          <div>
             <Reveal>
               <p className="eyebrow">Client Testimonials</p>
               <h2 className="display display-lg mt-4">Reviews From Our Clients</h2>
             </Reveal>
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {testimonials.map((item, index) => (
-                <Reveal key={item.name} delay={index * 0.05}>
+                <FadeContent key={item.name} delay={index * 0.05}>
+                  <SpotlightCard className="h-full p-7">
                   <article
-                    className="card h-full p-7"
                     dir={item.urdu ? "rtl" : "ltr"}
                     lang={item.urdu ? "ur" : "en"}
                   >
@@ -241,7 +243,8 @@ export default function HomePage() {
                       <p className="text-sm text-sage">{item.meta}</p>
                     </div>
                   </article>
-                </Reveal>
+                  </SpotlightCard>
+                </FadeContent>
               ))}
             </div>
           </div>
@@ -255,12 +258,14 @@ export default function HomePage() {
           </Reveal>
           <div className="mt-8 space-y-3">
             {faqs.slice(0, 3).map((item) => (
-              <details key={item.q} className="card p-5">
-                <summary className="cursor-pointer list-none font-semibold text-forest">
-                  {item.q}
-                </summary>
-                <p className="mt-3 text-sm leading-7 text-muted">{item.a}</p>
-              </details>
+              <SpotlightCard key={item.q} className="p-5">
+                <details>
+                  <summary className="cursor-pointer list-none font-semibold text-forest">
+                    {item.q}
+                  </summary>
+                  <p className="mt-3 text-sm leading-7 text-muted">{item.a}</p>
+                </details>
+              </SpotlightCard>
             ))}
           </div>
           <div className="mt-6">
@@ -274,8 +279,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container-site overflow-hidden rounded-[28px] border border-line bg-white shadow-[var(--shadow)] lg:grid lg:grid-cols-[0.9fr_1.1fr]">
           <div className="bg-forest p-8 text-white lg:p-10">
-            <p className="eyebrow text-gold-soft before:bg-gold">Looking For Help?</p>
-            <h2 className="display display-md mt-4 text-white">Contact Us Now</h2>
+            <h2 className="display display-md display-light">Contact Us Now</h2>
             <p className="mt-4 text-[#d7ebe3]">
               Available 7 days a week, 24 hours for urgent legal matters, online
               appointments, and overseas Pakistani documentation.
@@ -289,7 +293,7 @@ export default function HomePage() {
               <Button asChild variant="light">
                 <a href={firm.phoneHref}>Call Now</a>
               </Button>
-              <Button asChild variant="ghost" className="border-gold text-white hover:bg-white/10">
+              <Button asChild variant="ghostLight">
                 <a href={firm.whatsapp}>WhatsApp Us</a>
               </Button>
             </div>

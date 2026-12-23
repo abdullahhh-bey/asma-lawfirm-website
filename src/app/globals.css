@@ -80,6 +80,16 @@ img {
   height: auto;
 }
 
+header img {
+  overflow: visible;
+  object-fit: contain;
+  object-position: center;
+}
+
+canvas {
+  background: transparent !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
@@ -129,6 +139,10 @@ img {
   color: var(--forest);
 }
 
+.display-light {
+  color: #f7f4ee;
+}
+
 .display-xl {
   font-size: clamp(2.6rem, 6vw, 5.1rem);
 }
@@ -160,6 +174,7 @@ img {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.04em;
+  white-space: nowrap;
   overflow: hidden;
   transition:
     transform 0.45s var(--ease),
@@ -216,9 +231,133 @@ img {
   border-color: var(--gold);
 }
 
+.btn-ghost-light {
+  background: transparent;
+  color: #f7f4ee;
+  border-color: rgba(247, 244, 238, 0.55);
+}
+
+.btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
 .btn-light {
   background: white;
   color: var(--forest);
+}
+
+.theme-blend {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.theme-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.28;
+}
+
+.theme-orb-a {
+  top: -80px;
+  left: -40px;
+  width: 340px;
+  height: 340px;
+  background: #164c3b;
+  animation: blend-a 16s ease-in-out infinite;
+}
+
+.theme-orb-b {
+  top: 28%;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  background: #c4a46a;
+  animation: blend-b 18s ease-in-out infinite;
+}
+
+.theme-orb-c {
+  bottom: -60px;
+  left: 32%;
+  width: 280px;
+  height: 280px;
+  background: #2f6b52;
+  animation: blend-c 20s ease-in-out infinite;
+}
+
+@keyframes blend-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(50px, 30px) scale(1.12);
+  }
+}
+
+@keyframes blend-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-40px, 36px) scale(1.08);
+  }
+}
+
+@keyframes blend-c {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -28px) scale(1.1);
+  }
+}
+
+.page-hero-blend {
+  background: linear-gradient(120deg, #eef7f2, #f6f3ec, #efe6d4, #e8f7f1);
+  background-size: 280% 280%;
+  animation: hero-blend 14s ease infinite;
+}
+
+@keyframes hero-blend {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.page-hero-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c4a46a, transparent);
+}
+
+.logo-reveal {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 var(--reveal-solid, 0%),
+    rgba(0, 0, 0, 0.45) var(--reveal-edge, 0%),
+    transparent calc(var(--reveal-edge, 0%) + 16%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 var(--reveal-solid, 0%),
+    rgba(0, 0, 0, 0.45) var(--reveal-edge, 0%),
+    transparent calc(var(--reveal-edge, 0%) + 16%)
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .card {
@@ -236,6 +375,43 @@ img {
   transform: translateY(-6px);
   border-color: rgba(196, 164, 106, 0.55);
   box-shadow: var(--shadow);
+}
+
+.card-spotlight {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: white;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-color),
+    transparent 42%
+  );
+  transition: opacity 0.45s var(--ease);
+}
+
+.card-spotlight:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 164, 106, 0.55);
+  box-shadow: var(--shadow);
+}
+
+.card-spotlight:hover::before,
+.card-spotlight:focus-within::before {
+  opacity: 1;
 }
 
 .field {
@@ -302,5 +478,10 @@ textarea.field {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .theme-orb,
+  .page-hero-blend {
+    animation: none !important;
   }
 }

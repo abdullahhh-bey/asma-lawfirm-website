@@ -3,7 +3,9 @@ import { Cormorant_Garamond, Manrope, Noto_Nastaliq_Urdu } from "next/font/googl
 import { Footer, WhatsAppFloat } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SiteLoader } from "@/components/loader/site-loader";
+import { PageTransition } from "@/components/motion/page-transition";
 import { Providers } from "@/components/providers";
+import { ThemeBlend } from "@/components/theme-blend";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Asma Law Associates",
   },
   description:
-    "Multidisciplinary Pakistani law firm in Faisalabad, Lahore, Karachi and Islamabad. Family, property, banking, cyber, civil and criminal matters.",
+    "Pakistani law firm in Faisalabad, Lahore, Karachi and Islamabad. Family, property, banking, cyber, civil and criminal matters.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -41,12 +43,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-ivory text-ink">
         <Providers>
+          <ThemeBlend />
           <SiteLoader />
+          <PageTransition />
           <a className="skip" href="#main">
             Skip to content
           </a>
           <Header />
-          <main id="main" className="flex-1">
+          <main id="main" className="relative z-10 flex-1">
             {children}
           </main>
           <Footer />

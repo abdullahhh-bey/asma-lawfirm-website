@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/motion/reveal";
+import FadeContent from "@/components/react-bits/FadeContent";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { faqs, firm } from "@/lib/site";
 import type { Metadata } from "next";
@@ -25,27 +26,28 @@ export default function FaqPage() {
         <div className="container-site grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
           <div className="space-y-8">
             {categories.map((category) => (
-              <div key={category}>
+              <FadeContent key={category}>
                 <h2 className="display text-3xl">{category}</h2>
                 <div className="mt-4 space-y-3">
                   {faqs
                     .filter((item) => item.category === category)
                     .map((item) => (
-                      <details key={item.q} className="card p-5">
-                        <summary className="cursor-pointer list-none font-semibold text-forest">
-                          {item.q}
-                        </summary>
-                        <p className="mt-3 text-[15px] leading-7 text-muted">{item.a}</p>
-                      </details>
+                      <SpotlightCard key={item.q} className="p-5">
+                        <details>
+                          <summary className="cursor-pointer list-none font-semibold text-forest">
+                            {item.q}
+                          </summary>
+                          <p className="mt-3 text-[15px] leading-7 text-muted">{item.a}</p>
+                        </details>
+                      </SpotlightCard>
                     ))}
                 </div>
-              </div>
+              </FadeContent>
             ))}
           </div>
-          <Reveal>
+          <FadeContent delay={0.08}>
             <aside className="rounded-[24px] bg-forest p-8 text-white">
-              <p className="eyebrow text-gold-soft before:bg-gold">Still Have Questions?</p>
-              <h3 className="display mt-4 text-3xl text-white">Direct Legal Help</h3>
+              <h3 className="display display-light text-3xl">Direct Legal Help</h3>
               <p className="mt-4 text-[#d7ebe3]">
                 Speak directly with our legal team 24/7 or send your case details
                 for a confidential review.
@@ -54,15 +56,15 @@ export default function FaqPage() {
                 <Button asChild variant="light">
                   <a href={firm.phoneHref}>{firm.phone}</a>
                 </Button>
-                <Button asChild variant="ghost" className="border-gold text-white hover:bg-white/10">
+                <Button asChild variant="ghostLight">
                   <a href={firm.whatsapp}>WhatsApp Us</a>
                 </Button>
-                <Button asChild variant="ghost" className="border-white/20 text-white hover:bg-white/10">
+                <Button asChild variant="ghostLight">
                   <Link href="/contact#contact-form">Open Consultation Form</Link>
                 </Button>
               </div>
             </aside>
-          </Reveal>
+          </FadeContent>
         </div>
       </section>
     </>

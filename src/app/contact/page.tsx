@@ -1,6 +1,7 @@
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/motion/reveal";
+import FadeContent from "@/components/react-bits/FadeContent";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { firm, offices } from "@/lib/site";
 import { MapPin } from "lucide-react";
@@ -25,8 +26,7 @@ export default function ContactPage() {
         <div className="container-site">
           <div className="overflow-hidden rounded-[28px] border border-line bg-white shadow-[var(--shadow)] lg:grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="bg-forest p-8 text-white lg:p-10">
-              <p className="eyebrow text-gold-soft before:bg-gold">Looking For Help?</p>
-              <h2 className="display display-md mt-4 text-white">Contact Us Now</h2>
+              <h2 className="display display-md display-light">Contact Us Now</h2>
               <p className="mt-4 text-[#d7ebe3]">
                 Available 7 days a week, 24 hours for urgent legal matters,
                 online appointments, and overseas Pakistani documentation.
@@ -40,7 +40,7 @@ export default function ContactPage() {
                 <Button asChild variant="light">
                   <a href={firm.phoneHref}>Call Now</a>
                 </Button>
-                <Button asChild variant="ghost" className="border-gold text-white hover:bg-white/10">
+                <Button asChild variant="ghostLight">
                   <a href={firm.whatsapp}>WhatsApp Us</a>
                 </Button>
               </div>
@@ -53,22 +53,24 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-16">
-            <Reveal>
+            <FadeContent>
               <p className="eyebrow">Regional Chambers</p>
               <h2 className="display display-lg mt-4">Our Offices Across Pakistan</h2>
-            </Reveal>
+            </FadeContent>
             <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-              {offices.map((office) => (
-                <article key={office.city} className="card p-6">
-                  <div className="flex items-center justify-between">
-                    <h3 className="display text-2xl">{office.city}</h3>
-                    <MapPin className="text-sage" size={18} />
-                  </div>
-                  <p className="mt-3 text-sm leading-7 text-muted">{office.address}</p>
-                  <a href={firm.phoneHref} className="mt-5 inline-block text-sm font-semibold text-sage">
-                    {firm.phone}
-                  </a>
-                </article>
+              {offices.map((office, index) => (
+                <FadeContent key={office.city} delay={index * 0.05}>
+                  <SpotlightCard className="h-full p-6">
+                    <div className="flex items-center justify-between">
+                      <h3 className="display text-2xl">{office.city}</h3>
+                      <MapPin className="text-sage" size={18} />
+                    </div>
+                    <p className="mt-3 text-sm leading-7 text-muted">{office.address}</p>
+                    <a href={firm.phoneHref} className="mt-5 inline-block text-sm font-semibold text-sage">
+                      {firm.phone}
+                    </a>
+                  </SpotlightCard>
+                </FadeContent>
               ))}
             </div>
           </div>

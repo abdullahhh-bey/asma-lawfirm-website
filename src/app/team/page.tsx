@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/motion/reveal";
+import FadeContent from "@/components/react-bits/FadeContent";
+import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { firm } from "@/lib/site";
 import type { Metadata } from "next";
@@ -21,8 +22,8 @@ export default function TeamPage() {
       />
       <section className="section">
         <div className="container-site grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <Reveal>
-            <div className="card overflow-hidden p-3">
+          <FadeContent>
+            <SpotlightCard className="overflow-hidden p-3">
               <Image
                 src="/advocate.webp"
                 alt="Advocate Asma Tanveer Randhawa"
@@ -30,20 +31,19 @@ export default function TeamPage() {
                 height={1200}
                 className="aspect-[3/4] w-full rounded-[18px] object-cover object-top"
               />
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
+            </SpotlightCard>
+          </FadeContent>
+          <FadeContent delay={0.1}>
             <p className="eyebrow">Principal Advocate</p>
             <h2 className="display display-lg mt-4">
               Advocate Asma Tanveer Randhawa
             </h2>
             <p className="lead mt-5">
-              Leading a multidisciplinary practice with offices in Faisalabad,
-              Lahore, Karachi, and Islamabad. She is known as the first Legal
-              Advisor of Pakistan Railways and appears before Civil, Family,
-              Banking, FIA, and High Courts. For professional credentials, court
-              admissions, and specialized practice inquiries, contact the firm
-              directly.
+              Leading a practice with offices in Faisalabad, Lahore, Karachi,
+              and Islamabad. She is known as the first Legal Advisor of Pakistan
+              Railways and appears before Civil, Family, Banking, FIA, and High
+              Courts. For professional credentials, court admissions, and
+              specialized practice inquiries, contact the firm directly.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>
@@ -53,7 +53,7 @@ export default function TeamPage() {
                 <Link href="/contact#contact-form">Book Consultation</Link>
               </Button>
             </div>
-          </Reveal>
+          </FadeContent>
         </div>
       </section>
     </>

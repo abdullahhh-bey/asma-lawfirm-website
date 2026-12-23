@@ -35,7 +35,8 @@ export const offices = [
   },
   {
     city: "Islamabad",
-    address: "Asma & Ahmad Nawaz Bhatti Advocates, Office 8, F-8 Markaz",
+    address:
+      "Asma & Ahmad Nawaz Bhatti Advocates, Office 8, F-8 Markaz",
   },
 ];
 
@@ -47,6 +48,11 @@ export const services = [
       "Court marriage, divorce (Christian, Shia, and Sunni), child custody, khula, dower, maintenance, and protection against domestic violence.",
     detail:
       "Family matters including court marriage, divorce, custody, khula, dower, dowry, maintenance, harassment and domestic violence protection, succession, probate, and related certificates.",
+    points: [
+      "Court marriage and family registration",
+      "Divorce, khula, dower, and maintenance",
+      "Child custody, visitation, and protection matters",
+    ],
   },
   {
     title: "Property Law",
@@ -55,6 +61,11 @@ export const services = [
       "Property disputes, inheritance, stay orders, computerized fard, and overseas power of attorney registrations before Civil and High Courts.",
     detail:
       "Transfer, power of attorney, stay, declaration, injunction, probate, succession, inheritance, joint property, auction, attachment, revenue records, computerized fard, rent and sale agreements, and High Court registration.",
+    points: [
+      "Inheritance, partition, and possession disputes",
+      "Stay orders, injunctions, and revenue record corrections",
+      "Overseas powers of attorney and property documentation",
+    ],
   },
   {
     title: "Banking Law",
@@ -63,6 +74,11 @@ export const services = [
       "Banking litigation, stay against auction or running finance, mortgage redemption, and relief from recovery proceedings in Punjab banking courts.",
     detail:
       "Banking litigation, stay against running finance, mortgage, lease, personal, car and house loans, redemption, and stay against auction from banking courts of Punjab.",
+    points: [
+      "Recovery suits and stay against auction",
+      "Mortgage redemption and running finance disputes",
+      "Loan, lease, and banking court representation",
+    ],
   },
   {
     title: "Cyber Crimes",
@@ -71,6 +87,11 @@ export const services = [
       "FIR registration to trial before FIA courts and Cyber Crime Circles in Faisalabad and Lahore for online harassment, fraud, and defamation.",
     detail:
       "Internet fraud, hacking, online scams, identity theft, blackmail, stalking, and defamation, from FIR registration through FIA courts and the Cyber Crime Circles in Faisalabad and Lahore.",
+    points: [
+      "Online harassment, blackmail, and defamation",
+      "FIA complaints and cyber crime investigation support",
+      "Trial representation before FIA courts",
+    ],
   },
   {
     title: "Age & Name Change (NADRA)",
@@ -79,6 +100,11 @@ export const services = [
       "Registration and correction of civil records, birth and death certificates, succession certificates, and union council matters.",
     detail:
       "Birth and death registration, late registration, succession and unmarried certificates, guardianship, divorce effectiveness certificates, and union council matters, including older records.",
+    points: [
+      "Birth, death, and late registration",
+      "Name, age, and civil record corrections",
+      "Succession and union council certificates",
+    ],
   },
   {
     title: "Custody & Guardianship",
@@ -87,6 +113,11 @@ export const services = [
       "Dedicated representation in child custody, visitation rights, guardianship certificates, adoption, and permission to take minors abroad.",
     detail:
       "Child custody and visitation disputes, guardianship certificates, adoption, permission to take minors abroad, and recovery of minor children.",
+    points: [
+      "Custody and visitation proceedings",
+      "Guardianship certificates and adoption matters",
+      "Permission to take minors abroad",
+    ],
   },
   {
     title: "Immigration Law",
@@ -95,6 +126,11 @@ export const services = [
       "Comprehensive legal support for visas, green cards, work permits, naturalization, and citizenship abroad.",
     detail:
       "Visas, green cards, work permits, naturalization, citizenship, and related documentation for clients in Pakistan and overseas.",
+    points: [
+      "Visa, work permit, and residency files",
+      "Naturalization and citizenship documentation",
+      "Overseas Pakistani immigration support",
+    ],
   },
   {
     title: "Weapon Law",
@@ -103,6 +139,11 @@ export const services = [
       "Representation in weapon license matters, regulatory compliance, criminal defense, and bail applications.",
     detail:
       "Weapon licence matters, regulatory compliance, related criminal defence, and bail applications.",
+    points: [
+      "Weapon licence applications and renewals",
+      "Regulatory compliance advice",
+      "Related defence and bail representation",
+    ],
   },
   {
     title: "Bail Law",
@@ -111,6 +152,11 @@ export const services = [
       "Pre-arrest and after-arrest bail confirmation from Magistrate, Session, and High Courts, including 489-F, 406 PPC, and ATC matters.",
     detail:
       "Pre-arrest and post-arrest bail, confirmation before Magistrate, Session and High Courts, surety bonds, Justice of Peace matters, 489-F, 406 PPC, banking bail, parole, and Anti-Terrorism Court matters.",
+    points: [
+      "Pre-arrest and post-arrest bail",
+      "Confirmation before Magistrate, Session, and High Courts",
+      "489-F, 406 PPC, banking bail, and ATC matters",
+    ],
   },
   {
     title: "Criminal Law",
@@ -119,6 +165,11 @@ export const services = [
       "Representation in criminal trials, drug courts, appeals, and international extradition proceedings.",
     detail:
       "Criminal trials, appeals, drug court matters, and extradition proceedings, with discreet handling of sensitive cases.",
+    points: [
+      "Trial representation and criminal defence",
+      "Appeals before Session and High Courts",
+      "Sensitive cases handled with discretion",
+    ],
   },
   {
     title: "Intellectual Property",
@@ -127,6 +178,11 @@ export const services = [
       "Protection of trademarks, copyrights, patents, domain names, licensing, trade secrets, and industrial designs in Pakistan and abroad.",
     detail:
       "Trademark, copyright, patent, domain name, licensing, trade secret, and industrial design protection in Pakistan and internationally.",
+    points: [
+      "Trademark, copyright, and patent filings",
+      "Licensing and trade secret protection",
+      "Domain name and industrial design matters",
+    ],
   },
   {
     title: "Company Law",
@@ -135,6 +191,11 @@ export const services = [
       "Formation and registration of companies, commercial contracts, and NGO or trust registration.",
     detail:
       "Company formation, commercial contracts, deed writing, notarization, and NGO or trust registration.",
+    points: [
+      "Company, NGO, and trust registration",
+      "Commercial contracts and deed writing",
+      "Notarization and corporate documentation",
+    ],
   },
   {
     title: "Drugs Matter Law",
@@ -143,6 +204,11 @@ export const services = [
       "Specialized defense, bail applications, trial advocacy, and appeals in narcotics cases before drug courts.",
     detail:
       "Defence, bail, trial advocacy, and appeals in narcotics cases before drug courts.",
+    points: [
+      "Bail in narcotics cases",
+      "Drug court trial advocacy",
+      "Appeals and post-trial remedies",
+    ],
   },
   {
     title: "Railway Law",
@@ -151,6 +217,11 @@ export const services = [
       "Dedicated legal support in railway service matters, compensation claims, and contractual disputes.",
     detail:
       "Railway service matters, compensation claims, and contractual disputes, drawing on the firm’s long association with railway legal work.",
+    points: [
+      "Railway service and employment matters",
+      "Compensation claims",
+      "Contractual disputes involving railway work",
+    ],
   },
 ] as const;
 
