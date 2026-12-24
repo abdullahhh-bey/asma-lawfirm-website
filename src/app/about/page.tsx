@@ -1,3 +1,4 @@
+import { FittedImage } from "@/components/fitted-image";
 import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
@@ -25,6 +26,15 @@ export default function AboutPage() {
         <div className="container-site grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
           <div>
             <FadeContent>
+              <div className="mb-8 overflow-hidden rounded-[22px] border border-line bg-white">
+                <FittedImage
+                  src="/media/gavel-book.jpeg"
+                  alt="Asma Law Associates courtroom advocacy"
+                  width={1042}
+                  height={695}
+                  sizes="(max-width: 1024px) 100vw, 720px"
+                />
+              </div>
               <p className="lead text-ink">
                 Our team combines deep legal knowledge with practical courtroom
                 experience to deliver results that matter, whether you need

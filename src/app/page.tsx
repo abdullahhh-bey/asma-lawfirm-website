@@ -151,11 +151,12 @@ export default function HomePage() {
           <Reveal delay={0.1}>
             <SpotlightCard className="overflow-hidden">
               <Image
-                src="/advocate.webp"
+                src="/advocate.jpg"
                 alt="Advocate Asma Tanveer Randhawa"
-                width={896}
-                height={1200}
-                className="aspect-[4/4.4] w-full object-cover object-top"
+                width={878}
+                height={1024}
+                className="h-auto w-full object-contain"
+                sizes="(max-width: 1024px) 100vw, 420px"
               />
               <div className="p-7">
                 <p className="eyebrow">Principal Advocate</p>

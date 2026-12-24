@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { SiteLoader } from "@/components/loader/site-loader";
 import { PageTransition } from "@/components/motion/page-transition";
 import { Providers } from "@/components/providers";
+import { ScrollReset } from "@/components/scroll-reset";
 import { ThemeBlend } from "@/components/theme-blend";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ThemeBlend />
           <SiteLoader />
           <PageTransition />
+          <ScrollReset />
           <a className="skip" href="#main">
             Skip to content
           </a>

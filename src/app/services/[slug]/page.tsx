@@ -1,3 +1,4 @@
+import { FittedImage } from "@/components/fitted-image";
 import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
@@ -48,7 +49,16 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       <section className="section">
         <div className="container-site grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <FadeContent>
-            <SpotlightCard className="p-8">
+            <SpotlightCard className="overflow-hidden p-5 sm:p-8">
+              <div className="mb-6 overflow-hidden rounded-[18px] bg-ivory">
+                <FittedImage
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={service.imageWidth}
+                  height={service.imageHeight}
+                  sizes="(max-width: 768px) 100vw, 640px"
+                />
+              </div>
               <h2 className="display display-md">How we can help</h2>
               <p className="lead mt-4">{service.detail}</p>
               <ul className="mt-8 grid gap-4">

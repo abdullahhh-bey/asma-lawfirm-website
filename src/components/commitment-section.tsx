@@ -1,5 +1,6 @@
 "use client";
 
+import { FaintBackdrop } from "@/components/faint-backdrop";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Scale, ShieldCheck, Sparkles } from "lucide-react";
@@ -24,8 +25,9 @@ const items = [
 
 export function CommitmentSection() {
   return (
-    <section className="section">
-      <div className="container-site">
+    <section className="section relative overflow-hidden">
+      <FaintBackdrop />
+      <div className="container-site relative z-10">
         <FadeContent>
           <div className="overflow-hidden rounded-[28px] border border-line bg-white/80 p-8 shadow-[var(--shadow)] lg:p-10">
             <p className="eyebrow">Our Commitment</p>

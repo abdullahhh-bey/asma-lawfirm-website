@@ -44,6 +44,10 @@ export const services = [
   {
     title: "Family Law",
     icon: "family",
+    image: "/media/court-marriage.jpeg",
+    imageWidth: 1600,
+    imageHeight: 899,
+    imageAlt: "Court marriage consultation for family law matters",
     summary:
       "Court marriage, divorce (Christian, Shia, and Sunni), child custody, khula, dower, maintenance, and protection against domestic violence.",
     detail:
@@ -57,6 +61,10 @@ export const services = [
   {
     title: "Property Law",
     icon: "property",
+    image: "/media/property.jpeg",
+    imageWidth: 940,
+    imageHeight: 788,
+    imageAlt: "Property and inheritance legal representation",
     summary:
       "Property disputes, inheritance, stay orders, computerized fard, and overseas power of attorney registrations before Civil and High Courts.",
     detail:
@@ -70,6 +78,10 @@ export const services = [
   {
     title: "Banking Law",
     icon: "banking",
+    image: "/media/gold-gavel.jpeg",
+    imageWidth: 940,
+    imageHeight: 788,
+    imageAlt: "Banking and court representation by Asma Law Associates",
     summary:
       "Banking litigation, stay against auction or running finance, mortgage redemption, and relief from recovery proceedings in Punjab banking courts.",
     detail:
@@ -83,6 +95,10 @@ export const services = [
   {
     title: "Cyber Crimes",
     icon: "cyber",
+    image: "/media/cyber.jpeg",
+    imageWidth: 1024,
+    imageHeight: 1024,
+    imageAlt: "FIA cyber crime legal support",
     summary:
       "FIR registration to trial before FIA courts and Cyber Crime Circles in Faisalabad and Lahore for online harassment, fraud, and defamation.",
     detail:
@@ -96,6 +112,10 @@ export const services = [
   {
     title: "Age & Name Change (NADRA)",
     icon: "nadra",
+    image: "/media/nadra.jpeg",
+    imageWidth: 1125,
+    imageHeight: 1406,
+    imageAlt: "NADRA birth and death certificate assistance",
     summary:
       "Registration and correction of civil records, birth and death certificates, succession certificates, and union council matters.",
     detail:
@@ -109,6 +129,10 @@ export const services = [
   {
     title: "Custody & Guardianship",
     icon: "custody",
+    image: "/media/custody.jpeg",
+    imageWidth: 1280,
+    imageHeight: 855,
+    imageAlt: "Child custody, guardianship, and adoption matters",
     summary:
       "Dedicated representation in child custody, visitation rights, guardianship certificates, adoption, and permission to take minors abroad.",
     detail:
@@ -122,6 +146,10 @@ export const services = [
   {
     title: "Immigration Law",
     icon: "immigration",
+    image: "/media/immigration.jpeg",
+    imageWidth: 940,
+    imageHeight: 660,
+    imageAlt: "Immigration, passport, and overseas documentation support",
     summary:
       "Comprehensive legal support for visas, green cards, work permits, naturalization, and citizenship abroad.",
     detail:
@@ -135,6 +163,10 @@ export const services = [
   {
     title: "Weapon Law",
     icon: "weapon",
+    image: "/media/gold-gavel.jpeg",
+    imageWidth: 940,
+    imageHeight: 788,
+    imageAlt: "Weapon licence and related legal representation",
     summary:
       "Representation in weapon license matters, regulatory compliance, criminal defense, and bail applications.",
     detail:
@@ -148,6 +180,10 @@ export const services = [
   {
     title: "Bail Law",
     icon: "bail",
+    image: "/media/bail.jpeg",
+    imageWidth: 1556,
+    imageHeight: 1034,
+    imageAlt: "Bail applications before Magistrate, Session, and High Courts",
     summary:
       "Pre-arrest and after-arrest bail confirmation from Magistrate, Session, and High Courts, including 489-F, 406 PPC, and ATC matters.",
     detail:
@@ -161,6 +197,10 @@ export const services = [
   {
     title: "Criminal Law",
     icon: "criminal",
+    image: "/media/criminal.jpeg",
+    imageWidth: 800,
+    imageHeight: 534,
+    imageAlt: "Criminal defence and trial representation",
     summary:
       "Representation in criminal trials, drug courts, appeals, and international extradition proceedings.",
     detail:
@@ -174,6 +214,10 @@ export const services = [
   {
     title: "Intellectual Property",
     icon: "ip",
+    image: "/media/scales-gavel.jpeg",
+    imageWidth: 1024,
+    imageHeight: 1024,
+    imageAlt: "Intellectual property protection and legal counsel",
     summary:
       "Protection of trademarks, copyrights, patents, domain names, licensing, trade secrets, and industrial designs in Pakistan and abroad.",
     detail:
@@ -187,6 +231,10 @@ export const services = [
   {
     title: "Company Law",
     icon: "company",
+    image: "/media/gavel-book.jpeg",
+    imageWidth: 1042,
+    imageHeight: 695,
+    imageAlt: "Company formation and commercial legal documentation",
     summary:
       "Formation and registration of companies, commercial contracts, and NGO or trust registration.",
     detail:
@@ -200,6 +248,10 @@ export const services = [
   {
     title: "Drugs Matter Law",
     icon: "drugs",
+    image: "/media/gold-gavel.jpeg",
+    imageWidth: 940,
+    imageHeight: 788,
+    imageAlt: "Narcotics defence before drug courts",
     summary:
       "Specialized defense, bail applications, trial advocacy, and appeals in narcotics cases before drug courts.",
     detail:
@@ -213,6 +265,10 @@ export const services = [
   {
     title: "Railway Law",
     icon: "railway",
+    image: "/media/gavel-book.jpeg",
+    imageWidth: 1042,
+    imageHeight: 695,
+    imageAlt: "Railway service and compensation matters",
     summary:
       "Dedicated legal support in railway service matters, compensation claims, and contractual disputes.",
     detail:

@@ -75,9 +75,28 @@ a {
   text-decoration: none;
 }
 
+.float-whatsapp,
+.float-call {
+  color: #ffffff !important;
+}
+
+.float-whatsapp:hover,
+.float-call:hover {
+  color: #ffffff !important;
+}
+
 img {
   max-width: 100%;
   height: auto;
+}
+
+img[data-nimg="fill"] {
+  max-width: none;
+  height: 100%;
+}
+
+.faint-backdrop-image {
+  opacity: 0.14;
 }
 
 header img {

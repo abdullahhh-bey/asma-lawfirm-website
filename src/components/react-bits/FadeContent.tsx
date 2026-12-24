@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type FadeContentProps = {
   children: ReactNode;
@@ -19,9 +16,8 @@ type FadeContentProps = {
 export default function FadeContent({
   children,
   blur = true,
-  duration = 0.9,
+  duration = 0.7,
   delay = 0,
-  threshold = 0.12,
   initialOpacity = 0,
   className = "",
 }: FadeContentProps) {
@@ -30,37 +26,64 @@ export default function FadeContent({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(el, { autoAlpha: 1, filter: "none" });
+      gsap.set(el, { autoAlpha: 1, filter: "none", y: 0 });
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el,
-        {
-          autoAlpha: initialOpacity,
-          filter: blur ? "blur(10px)" : "none",
-          y: 24,
-        },
-        {
-          autoAlpha: 1,
-          filter: "blur(0px)",
-          y: 0,
-          duration,
-          delay,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: `top ${(1 - threshold) * 100}%`,
-            once: true,
-          },
-        },
-      );
-    }, el);
+    let played = false;
+    const play = () => {
+      if (played) return;
+      played = true;
+      gsap.to(el, {
+        autoAlpha: 1,
+        filter: "blur(0px)",
+        y: 0,
+        duration,
+        delay,
+        ease: "power2.out",
+        overwrite: true,
+      });
+    };
 
-    return () => ctx.revert();
-  }, [blur, delay, duration, initialOpacity, threshold]);
+    gsap.set(el, {
+      autoAlpha: initialOpacity,
+      filter: blur ? "blur(8px)" : "none",
+      y: 18,
+    });
+
+    const inView = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      return rect.top < vh * 0.96 && rect.bottom > 0;
+    };
+
+    if (inView()) {
+      play();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          play();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -4% 0px" },
+    );
+    observer.observe(el);
+
+    const fallback = window.setTimeout(() => {
+      if (inView()) play();
+    }, 900);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
+  }, [blur, delay, duration, initialOpacity]);
 
   return (
     <div ref={ref} className={className}>

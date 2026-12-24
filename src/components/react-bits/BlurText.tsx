@@ -22,7 +22,7 @@ export default function BlurText({
   className = "",
   animateBy = "words",
   direction = "top",
-  threshold = 0.1,
+  threshold = 0,
   stepDuration = 0.35,
   trigger = "view",
   color,
@@ -43,9 +43,14 @@ export default function BlurText({
           observer.disconnect();
         }
       },
-      { threshold },
+      { threshold, rootMargin: "0px 0px -4% 0px" },
     );
     observer.observe(node);
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+      setInView(true);
+      observer.disconnect();
+    }
     return () => observer.disconnect();
   }, [threshold, trigger]);
 

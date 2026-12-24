@@ -64,10 +64,7 @@ function Medallion({ intro }: { intro: number }) {
     const targetX = THREE.MathUtils.lerp(0.18, Math.sin(t * 0.35) * 0.08, intro);
     group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetY, 0.08);
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, 0.08);
-    const scale = THREE.MathUtils.lerp(0.72, 1, intro);
-    group.current.scale.setScalar(
-      THREE.MathUtils.lerp(group.current.scale.x || 0.72, scale, 0.08),
-    );
+    group.current.scale.setScalar(1);
   });
 
   return (

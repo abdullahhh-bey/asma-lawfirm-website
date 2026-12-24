@@ -1,5 +1,6 @@
 import { firm, nav, offices, services } from "@/lib/site";
 import { slugify } from "@/lib/utils";
+import { Phone } from "lucide-react";
 import Link from "next/link";
 
 export function Footer() {
@@ -71,7 +72,10 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-3 py-5 text-sm text-[#cfe4db] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Asma Law Associates. All rights reserved.</p>
+          <div>
+            <p>© 2026 Asma Law Associates. All rights reserved.</p>
+            <p className="mt-1 text-[#e5c284]">Made by FutureSort Technologies</p>
+          </div>
           <div className="flex gap-5">
             <Link href="/privacy" className="hover:text-gold-soft">
               Privacy Policy
@@ -88,11 +92,20 @@ export function Footer() {
 
 export function WhatsAppFloat() {
   return (
-    <a
-      href={firm.whatsapp}
-      className="fixed bottom-5 right-5 z-40 rounded-full bg-green px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,52,38,0.28)] transition-transform duration-500 hover:-translate-y-1"
-    >
-      WhatsApp
-    </a>
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+      <a
+        href={firm.phoneHref}
+        aria-label={`Call ${firm.phone}`}
+        className="float-call inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest text-white shadow-[0_12px_30px_rgba(0,52,38,0.28)] transition-transform duration-500 hover:-translate-y-1"
+      >
+        <Phone size={20} />
+      </a>
+      <a
+        href={firm.whatsapp}
+        className="float-whatsapp rounded-full bg-[#1f8f4e] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,52,38,0.28)] transition-transform duration-500 hover:-translate-y-1"
+      >
+        WhatsApp
+      </a>
+    </div>
   );
 }
