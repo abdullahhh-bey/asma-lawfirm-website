@@ -3,16 +3,18 @@ import { FittedImage } from "@/components/fitted-image";
 import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
+import { pageMetadata } from "@/lib/seo";
 import { services } from "@/lib/site";
 import { slugify } from "@/lib/utils";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Legal Services",
+export const metadata = pageMetadata({
+  title: "Legal Services in Pakistan | Family, Property, Banking & Cyber",
   description:
-    "Explore 14 practice areas, from family and property law to banking, cyber crime and immigration.",
-};
+    "Legal services in Pakistan across 14 practice areas, including family law, property, banking, cyber crime, NADRA, custody, bail, and immigration.",
+  path: "/services",
+  keywords: ["legal services Pakistan", "lawyer services Faisalabad"],
+});
 
 export default function ServicesPage() {
   return (

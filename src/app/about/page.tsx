@@ -4,15 +4,17 @@ import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { aboutAreas, firm } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { CheckCircle2 } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "About the Firm",
+export const metadata = pageMetadata({
+  title: "About Asma Law Associates | Law Firm in Faisalabad",
   description:
-    "About Asma Law Associates, advocates and legal consultants serving Pakistan and overseas clients.",
-};
+    "About Asma Law Associates and Advocate Asma Tanveer Randhawa, first Legal Advisor of Pakistan Railways, serving Pakistan and overseas clients.",
+  path: "/about",
+  keywords: ["Asma Tanveer Randhawa", "law firm Faisalabad", "Pakistan Railways legal advisor"],
+});
 
 export default function AboutPage() {
   return (
@@ -48,6 +50,14 @@ export default function AboutPage() {
                 of Pakistan Railways and a panel lawyer associated with railway
                 and public-sector matters, alongside a broad private practice in
                 family, property, banking, cyber, and civil work.
+              </p>
+              <p className="lead mt-5">
+                She became an advocate of the High Court in 2002 after completing
+                her LL.B. with distinction and a gold medal from an institution
+                affiliated with the University of the Punjab. The firm also
+                handles High Court writs, appeals, and revisions, apostille and
+                attestation for overseas clients, and service of court documents
+                in Pakistan for cases pending abroad.
               </p>
             </FadeContent>
             <FadeContent delay={0.08} className="mt-10">

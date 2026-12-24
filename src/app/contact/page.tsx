@@ -3,16 +3,18 @@ import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo";
 import { firm, offices } from "@/lib/site";
 import { MapPin } from "lucide-react";
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
-export const metadata: Metadata = {
-  title: "Contact & Consultation",
+export const metadata = pageMetadata({
+  title: "Contact a Lawyer in Pakistan",
   description:
-    "Call, WhatsApp or send a consultation request to Asma Law Associates.",
-};
+    "Call, WhatsApp, or send a consultation request to Asma Law Associates in Faisalabad, Lahore, Karachi, and Islamabad.",
+  path: "/contact",
+  keywords: ["contact lawyer Pakistan", "lawyer consultation Faisalabad"],
+});
 
 export default function ContactPage() {
   return (
@@ -20,7 +22,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Get In Touch"
         title="Contact Asma Law Associates"
-        description="Reach our advocates 24/7 by phone, WhatsApp, or consultation form, or visit one of our regional chambers across Pakistan."
+        description="Send a consultation request by form, then continue on WhatsApp or call. Our advocates are available 24/7, including for overseas Pakistani documentation."
       />
       <section className="section">
         <div className="container-site">

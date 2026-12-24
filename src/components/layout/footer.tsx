@@ -76,14 +76,6 @@ export function Footer() {
             <p>© 2026 Asma Law Associates. All rights reserved.</p>
             <p className="mt-1 text-[#e5c284]">Made by FutureSort Technologies</p>
           </div>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-gold-soft">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-gold-soft">
-              Terms and Conditions
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

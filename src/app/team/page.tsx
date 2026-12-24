@@ -3,14 +3,17 @@ import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
 import { firm } from "@/lib/site";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Our Advocates",
-  description: "Meet Advocate Asma Tanveer Randhawa and the legal team.",
-};
+export const metadata = pageMetadata({
+  title: "Advocate Asma Tanveer Randhawa | High Court Lawyer",
+  description:
+    "Meet Advocate Asma Tanveer Randhawa, founder of Asma Law Associates and first Legal Advisor of Pakistan Railways.",
+  path: "/team",
+  keywords: ["Asma Tanveer Randhawa advocate", "female lawyer Faisalabad"],
+});
 
 export default function TeamPage() {
   return (
@@ -43,8 +46,16 @@ export default function TeamPage() {
               Leading a practice with offices in Faisalabad, Lahore, Karachi,
               and Islamabad. She is known as the first Legal Advisor of Pakistan
               Railways and appears before Civil, Family, Banking, FIA, and High
-              Courts. For professional credentials, court admissions, and
-              specialized practice inquiries, contact the firm directly.
+              Courts. She became a High Court advocate in 2002 after an LL.B.
+              with distinction and a gold medal, and she has worked on women’s
+              economic rights and the case for a High Court bench in Faisalabad.
+            </p>
+            <p className="lead mt-5">
+              Her practice covers family law, child custody, property and
+              inheritance, NADRA certificates, bail, banking, cyber crime, and
+              overseas documentation. For professional credentials, court
+              admissions, and specialized practice inquiries, contact the firm
+              directly.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild>

@@ -2,25 +2,39 @@ import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
+import { JsonLd } from "@/components/json-ld";
 import { faqs, firm } from "@/lib/site";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions",
+export const metadata = pageMetadata({
+  title: "Legal FAQs Pakistan | Court Marriage, Khula, Property & NADRA",
   description:
-    "Answers on consultations, court coverage, overseas documentation and confidentiality.",
-};
+    "Answers on court marriage, khula, custody, succession certificate, NADRA, bail, cyber crime, banking suits, and overseas Pakistani documents.",
+  path: "/faq",
+  keywords: ["legal FAQ Pakistan", "court marriage questions", "succession certificate FAQ"],
+});
 
 export default function FaqPage() {
   const categories = [...new Set(faqs.map((item) => item.category))];
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <PageHero
         eyebrow="Client Guidance"
         title="Frequently Asked Questions"
-        description="Clear answers on consultations, regional court coverage, overseas Pakistani documentation, and client confidentiality."
+        description="Clear answers on consultations, court marriage, khula, custody, property, NADRA, bail, cyber crime, banking, and overseas Pakistani documents."
       />
       <section className="section">
         <div className="container-site grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">

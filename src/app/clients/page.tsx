@@ -3,14 +3,16 @@ import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo";
 import { firm, testimonials } from "@/lib/site";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Clients & Reviews",
-  description: "Why clients choose Asma Law Associates, and what they say.",
-};
+export const metadata = pageMetadata({
+  title: "Client Reviews",
+  description:
+    "Client reviews for Asma Law Associates on family, property, banking, cyber crime, NADRA, custody, and bail matters in Pakistan.",
+  path: "/clients",
+});
 
 export default function ClientsPage() {
   return (

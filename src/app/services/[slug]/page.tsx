@@ -1,8 +1,11 @@
 import { FittedImage } from "@/components/fitted-image";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import FadeContent from "@/components/react-bits/FadeContent";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
+import { practicePages } from "@/lib/practice-content";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import { firm, services } from "@/lib/site";
 import { slugify } from "@/lib/utils";
 import { CheckCircle2 } from "lucide-react";
@@ -23,17 +26,21 @@ export async function generateMetadata({
 }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((item) => slugify(item.title) === slug);
-  if (!service) return { title: "Legal Service" };
-  return {
-    title: service.title,
-    description: service.summary,
-  };
+  const page = practicePages[slug];
+  if (!service || !page) return { title: "Legal Service" };
+  return pageMetadata({
+    title: page.seoTitle,
+    description: page.seoDescription,
+    path: `/services/${slug}`,
+    keywords: page.keywords,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = services.find((item) => slugify(item.title) === slug);
-  if (!service) notFound();
+  const page = practicePages[slug];
+  if (!service || !page) notFound();
 
   const related = services
     .filter((item) => item.title !== service.title)
@@ -41,10 +48,35 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "LegalService",
+            name: `${service.title} | ${firm.name}`,
+            description: page.seoDescription,
+            url: `${siteUrl}/services/${slug}`,
+            provider: {
+              "@type": "Attorney",
+              name: "Advocate Asma Tanveer Randhawa",
+            },
+            areaServed: "Pakistan",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: page.faqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
+        ]}
+      />
       <PageHero
         eyebrow="Practice Area"
         title={service.title}
-        description={service.summary}
+        description={page.intro}
       />
       <section className="section">
         <div className="container-site grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
@@ -91,6 +123,42 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </aside>
           </FadeContent>
         </div>
+
+        <div className="container-site mt-14 space-y-8">
+          {page.sections.map((section) => (
+            <FadeContent key={section.heading}>
+              <article className="rounded-[24px] border border-line bg-white p-6 sm:p-8">
+                <h2 className="display display-md">{section.heading}</h2>
+                {section.body.map((paragraph) => (
+                  <p key={paragraph} className="mt-4 text-[15px] leading-8 text-muted">
+                    {paragraph}
+                  </p>
+                ))}
+              </article>
+            </FadeContent>
+          ))}
+        </div>
+
+        <div className="container-site mt-14">
+          <h2 className="display display-md">{service.title} questions</h2>
+          <div className="mt-6 space-y-3">
+            {page.faqs.map((item) => (
+              <SpotlightCard key={item.q} className="p-5">
+                <details>
+                  <summary className="cursor-pointer list-none font-semibold text-forest">
+                    {item.q}
+                  </summary>
+                  <p className="mt-3 text-[15px] leading-7 text-muted">{item.a}</p>
+                </details>
+              </SpotlightCard>
+            ))}
+          </div>
+          <p className="mt-6 text-sm leading-7 text-muted">
+            This page is general information drawn from the firm’s published
+            guidance. It is not a substitute for advice on your own facts.
+          </p>
+        </div>
+
         <div className="container-site mt-14">
           <h2 className="display display-md">Related practice areas</h2>
           <div className="mt-6 grid gap-5 md:grid-cols-3">

@@ -307,6 +307,24 @@ export const testimonials = [
     meta: "FIA Cyber Crime Wing",
     urdu: true,
   },
+  {
+    quote:
+      "I live in the UAE and needed a succession certificate and NADRA corrections for my late father’s records. Advocate Asma handled the file in Pakistan, kept me updated on WhatsApp, and I did not have to travel for every step.",
+    name: "Hassan M.",
+    meta: "Dubai • NADRA & Overseas Documents",
+  },
+  {
+    quote:
+      "Our custody and visitation matter was handled with patience and clear advice. She explained the Guardian Court process, prepared us for each hearing, and always put the child’s welfare first.",
+    name: "Nadia S.",
+    meta: "Islamabad • Custody & Guardianship",
+  },
+  {
+    quote:
+      "I needed protective bail before returning to Pakistan. The team filed promptly, explained the High Court procedure, and stayed available on call until the matter was confirmed.",
+    name: "Farhan A.",
+    meta: "Karachi • Bail Law",
+  },
 ];
 
 export const faqs = [
@@ -330,6 +348,81 @@ export const faqs = [
     q: "Are my consultation and case documents kept strictly confidential?",
     a: "Yes. Every inquiry, document, and legal strategy discussion is protected under strict attorney-client confidentiality, especially in sensitive family, FIA cyber crime, criminal, and corporate matters.",
   },
+  {
+    category: "Family law",
+    q: "Is court marriage legal in Pakistan?",
+    a: "Yes. Court marriage is a lawful Nikah for consenting adults, followed by registration of the Nikah Nama so the marriage can be recorded with the Union Council and NADRA.",
+  },
+  {
+    category: "Family law",
+    q: "Can khula be granted if the husband does not agree?",
+    a: "Yes. The Family Court can dissolve the marriage through khula even if the husband objects. After the decree, the divorce effective certificate and NADRA update should be completed.",
+  },
+  {
+    category: "Family law",
+    q: "How is a UK divorce recognised in Pakistan?",
+    a: "A UK divorce usually needs the certificate, apostille, and any required translation, then registration or recognition through the competent Pakistani authority. The correct office depends on the documents.",
+  },
+  {
+    category: "Child custody",
+    q: "Where do I apply for child visitation in Pakistan?",
+    a: "Apply in the Guardian Court of the district where the child lives. The court decides visitation and custody on the welfare of the minor.",
+  },
+  {
+    category: "Child custody",
+    q: "How is a guardianship certificate obtained?",
+    a: "File a petition in the Guardian Court. NADRA does not issue the certificate, though family records can be updated after the court order.",
+  },
+  {
+    category: "Property and inheritance",
+    q: "How do I get a succession certificate in Pakistan?",
+    a: "File a petition before the civil court with the death certificate, FRC, heirs’ CNICs, and asset details. After public notice and verification, the court issues the certificate.",
+  },
+  {
+    category: "Property and inheritance",
+    q: "Can one heir sell inherited property without the others?",
+    a: "No. A co-sharer can deal only with his or her own share. Other heirs can seek declaration, cancellation of mutation, partition, and a stay order.",
+  },
+  {
+    category: "NADRA and certificates",
+    q: "How can I change my name on NADRA record?",
+    a: "Prepare an affidavit, publish the required newspaper notice, and apply to NADRA with CNIC or B-Form and supporting documents.",
+  },
+  {
+    category: "NADRA and certificates",
+    q: "Can you obtain an old death certificate from Pakistan?",
+    a: "Yes. We check Union Council and NADRA records. If the death was never registered, we advise on late registration or a court declaration.",
+  },
+  {
+    category: "Bail and criminal record",
+    q: "Can an overseas Pakistani get protective bail?",
+    a: "Yes. Counsel can file for protective bail, often in the High Court, so the client can return and appear without immediate arrest.",
+  },
+  {
+    category: "Bail and criminal record",
+    q: "What should I do if my name is on the PCL or ECL?",
+    a: "Confirm the listing with the concerned department, then seek removal by representation or, where needed, a High Court petition. Passport blocks linked to a court case, loan, or deportation each need a separate strategy.",
+  },
+  {
+    category: "Cyber crime",
+    q: "What should I do after an NCCIA or FIA notice?",
+    a: "Do not ignore the notice. Keep the chats, payment records, and identity papers, and take legal advice before you appear.",
+  },
+  {
+    category: "Banking",
+    q: "What should I do if a bank files a recovery suit?",
+    a: "Engage a banking lawyer at once, collect the finance documents, and file for leave to defend within the time allowed by the banking court.",
+  },
+  {
+    category: "Overseas documents",
+    q: "Can overseas Pakistanis get apostille or court copies without travelling?",
+    a: "Often yes. Counsel in Pakistan can retrieve certified copies, arrange attestation or apostille, and send the papers abroad, depending on the issuing authority.",
+  },
+  {
+    category: "Overseas documents",
+    q: "Do you serve court documents in Pakistan for cases pending abroad?",
+    a: "Yes. We arrange service of summons, notices, and related court papers in Pakistan for local and international matters.",
+  },
 ];
 
 export const aboutAreas = [
@@ -341,4 +434,6 @@ export const aboutAreas = [
   "Contracts: sports, tourism and travel, deed writing, and notarization",
   "Intellectual property: trademarks, copyrights, and patents",
   "Corporate setup, commercial agreements, NGO, and trust registration",
+  "High Court writs, appeals, and revisions under Article 199",
+  "Apostille, notarization, and process service for overseas clients",
 ];

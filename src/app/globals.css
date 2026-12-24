@@ -44,11 +44,15 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 108px;
+  background: var(--ivory);
+  overflow-x: clip;
+  overscroll-behavior: none;
 }
 
 html,
 body {
   min-height: 100%;
+  max-width: 100%;
 }
 
 body {
@@ -59,6 +63,8 @@ body {
   font-size: 16px;
   line-height: 1.7;
   letter-spacing: 0.01em;
+  overflow-x: clip;
+  overscroll-behavior: none;
 }
 
 body[data-lang="ur"] {
@@ -224,6 +230,12 @@ canvas {
   transform: translateY(0);
 }
 
+.btn:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
 .btn-primary {
   background: var(--forest);
   color: white;
@@ -288,7 +300,6 @@ canvas {
   width: 340px;
   height: 340px;
   background: #164c3b;
-  animation: blend-a 16s ease-in-out infinite;
 }
 
 .theme-orb-b {
@@ -297,7 +308,6 @@ canvas {
   width: 300px;
   height: 300px;
   background: #c4a46a;
-  animation: blend-b 18s ease-in-out infinite;
 }
 
 .theme-orb-c {
@@ -306,53 +316,10 @@ canvas {
   width: 280px;
   height: 280px;
   background: #2f6b52;
-  animation: blend-c 20s ease-in-out infinite;
-}
-
-@keyframes blend-a {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(50px, 30px) scale(1.12);
-  }
-}
-
-@keyframes blend-b {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-40px, 36px) scale(1.08);
-  }
-}
-
-@keyframes blend-c {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(30px, -28px) scale(1.1);
-  }
 }
 
 .page-hero-blend {
   background: linear-gradient(120deg, #eef7f2, #f6f3ec, #efe6d4, #e8f7f1);
-  background-size: 280% 280%;
-  animation: hero-blend 14s ease infinite;
-}
-
-@keyframes hero-blend {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
 }
 
 .page-hero-rule {
