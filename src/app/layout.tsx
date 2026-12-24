@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope, Noto_Nastaliq_Urdu } from "next/font/googl
 import { Footer, WhatsAppFloat } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SiteLoader } from "@/components/loader/site-loader";
+import { PageTransition } from "@/components/motion/page-transition";
 import { Providers } from "@/components/providers";
 import { ScrollReset } from "@/components/scroll-reset";
 import { ThemeBlend } from "@/components/theme-blend";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <ThemeBlend />
           <SiteLoader />
+          <PageTransition />
           <ScrollReset />
           <a className="skip" href="#main">
             Skip to content
