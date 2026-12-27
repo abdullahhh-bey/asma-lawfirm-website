@@ -48,7 +48,7 @@ export function HomePage() {
         </div>
         <div className="container-site relative grid items-center gap-10 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
           <div>
-            <h1 className="display display-xl display-light">
+            <h1 className="display display-xl display-light hero-title">
               <BlurText
                 text={
                   lang === "ur"
@@ -58,7 +58,7 @@ export function HomePage() {
                 trigger="load"
                 delay={70}
                 color="#f7f4ee"
-                className="display display-xl display-light"
+                className="display display-xl display-light hero-title"
               />
             </h1>
             <Reveal delay={0.15}>
