@@ -475,6 +475,134 @@ textarea.field {
   padding: 96px 0;
 }
 
+.faq-section {
+  background: #ffffff;
+}
+
+.faq-wrap {
+  max-width: 760px;
+}
+
+.faq-heading {
+  text-align: center;
+}
+
+.faq-heading .eyebrow {
+  justify-content: center;
+}
+
+.faq-heading .lead {
+  margin-inline: auto;
+  max-width: 28rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.faq-item {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--ivory);
+  transition:
+    border-color 0.4s var(--ease),
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.faq-item:hover,
+.faq-item.is-open {
+  border-color: rgba(196, 164, 106, 0.7);
+  background: #ffffff;
+  box-shadow: 0 14px 36px rgba(0, 52, 38, 0.08);
+}
+
+.faq-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-question {
+  color: var(--forest);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.faq-chevron {
+  flex: 0 0 auto;
+  color: var(--gold);
+  transition: transform 0.4s var(--ease);
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel > div {
+  overflow: hidden;
+}
+
+.faq-panel p {
+  margin: 0;
+  padding: 0 22px 22px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.faq-more {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+.faq-more a {
+  color: var(--sage);
+  font-size: 15px;
+  font-weight: 650;
+  transition: color 0.3s var(--ease);
+}
+
+.faq-more a:hover {
+  color: var(--forest);
+}
+
+@media (max-width: 640px) {
+  .faq-trigger {
+    padding: 18px 16px;
+  }
+
+  .faq-question {
+    font-size: 0.98rem;
+  }
+
+  .faq-panel p {
+    padding: 0 16px 18px;
+  }
+}
+
 .grain {
   position: relative;
 }

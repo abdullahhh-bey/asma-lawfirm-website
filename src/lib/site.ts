@@ -334,6 +334,21 @@ export const faqs = [
     a: "Asma Law Associates provides legal consultations 7 days a week, 24 hours a day. You can call +92 300 6622189 directly, message us on WhatsApp for immediate assistance, or submit your case details through our online consultation form.",
   },
   {
+    category: "Consultations",
+    q: "What should I prepare before the first consultation?",
+    a: "Keep your CNIC or passport, a short timeline of the dispute, and any notices, FIRs, court orders, Nikah Nama, property papers, or bank letters. Clear photos or PDFs are enough for the first review.",
+  },
+  {
+    category: "Consultations",
+    q: "What happens after I send the consultation form on this website?",
+    a: "The request is emailed to the firm. Advocate Asma or the team can then reply by email, call, or WhatsApp. You can also send the same details on WhatsApp immediately after submitting the form.",
+  },
+  {
+    category: "Consultations",
+    q: "How quickly can the firm start work on an urgent matter?",
+    a: "Urgent bail, stay, recovery, and protection matters are reviewed the same day whenever the papers are complete. Call or WhatsApp +92 300 6622189 if a hearing, arrest risk, or deadline is already close.",
+  },
+  {
     category: "Courts and overseas clients",
     q: "Which cities in Pakistan do your advocates cover?",
     a: "We have active chambers and partner offices in Faisalabad, Karachi, Lahore, and Islamabad, and our legal team represents clients across District Courts, High Courts, and specialized tribunals throughout Pakistan as well as abroad.",
@@ -352,6 +367,11 @@ export const faqs = [
     category: "Family law",
     q: "Is court marriage legal in Pakistan?",
     a: "Yes. Court marriage is a lawful Nikah for consenting adults, followed by registration of the Nikah Nama so the marriage can be recorded with the Union Council and NADRA.",
+  },
+  {
+    category: "Family law",
+    q: "Can khula, maintenance, and custody be filed together?",
+    a: "Yes. Family Court proceedings can include khula with claims for dower, maintenance, dowry articles, and custody or visitation, so the related relief is decided in a coordinated way.",
   },
   {
     category: "Family law",
@@ -420,10 +440,37 @@ export const faqs = [
   },
   {
     category: "Overseas documents",
+    q: "Can I appoint a lawyer in Pakistan through a Special Power of Attorney?",
+    a: "Yes. An overseas client can execute a Special or General Power of Attorney, have it attested, and send it to Pakistan so counsel can pursue the authorised court, NADRA, or property work.",
+  },
+  {
+    category: "Cyber crime",
+    q: "Can FIA cyber crime complaints be handled while I am living abroad?",
+    a: "Yes. We can review the chats, payment trail, and notices, advise on the FIA complaint, and appear through authorised counsel while you remain overseas, subject to any personal appearance the agency later requires.",
+  },
+  {
+    category: "Overseas documents",
     q: "Do you serve court documents in Pakistan for cases pending abroad?",
     a: "Yes. We arrange service of summons, notices, and related court papers in Pakistan for local and international matters.",
   },
 ];
+
+const HOME_FAQ_QUESTIONS = [
+  "How can I book an online or urgent legal consultation?",
+  "What should I prepare before the first consultation?",
+  "What happens after I send the consultation form on this website?",
+  "Can overseas Pakistanis pursue cases without travelling to Pakistan?",
+  "Can khula, maintenance, and custody be filed together?",
+  "Are my consultation and case documents kept strictly confidential?",
+];
+
+export const homeFaqs = HOME_FAQ_QUESTIONS.map((question) => {
+  const match = faqs.find((item) => item.q === question);
+  if (!match) {
+    throw new Error(`Missing homepage FAQ: ${question}`);
+  }
+  return match;
+});
 
 export const aboutAreas = [
   "Family Law: guardianship, court marriage, adoption, child custody, wills, inheritance, and probate",

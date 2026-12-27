@@ -1,6 +1,7 @@
 "use client";
 
 import { CommitmentSection } from "@/components/commitment-section";
+import { CommonQuestions } from "@/components/common-questions";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal } from "@/components/motion/reveal";
 import BlurText from "@/components/react-bits/BlurText";
@@ -8,7 +9,7 @@ import FadeContent from "@/components/react-bits/FadeContent";
 import Magnet from "@/components/react-bits/Magnet";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
-import { faqs, firm, services, testimonials } from "@/lib/site";
+import { firm, services, testimonials } from "@/lib/site";
 import { slugify } from "@/lib/utils";
 import {
   ArrowRight,
@@ -253,30 +254,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container-site max-w-3xl">
-          <Reveal>
-            <h2 className="display display-md">Common questions</h2>
-          </Reveal>
-          <div className="mt-8 space-y-3">
-            {faqs.slice(0, 3).map((item) => (
-              <SpotlightCard key={item.q} className="p-5">
-                <details>
-                  <summary className="cursor-pointer list-none font-semibold text-forest">
-                    {item.q}
-                  </summary>
-                  <p className="mt-3 text-sm leading-7 text-muted">{item.a}</p>
-                </details>
-              </SpotlightCard>
-            ))}
-          </div>
-          <div className="mt-6">
-            <Button asChild variant="ghost">
-              <Link href="/faq">See all questions</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <CommonQuestions />
 
       <section className="section">
         <div className="container-site overflow-hidden rounded-[28px] border border-line bg-white shadow-[var(--shadow)] lg:grid lg:grid-cols-[0.9fr_1.1fr]">

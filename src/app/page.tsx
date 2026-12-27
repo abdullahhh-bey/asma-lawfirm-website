@@ -1,6 +1,6 @@
 import { HomePage } from "@/components/home-page";
 import { JsonLd } from "@/components/json-ld";
-import { firm, offices } from "@/lib/site";
+import { firm, homeFaqs, offices } from "@/lib/site";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,21 +19,32 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "LegalService",
-          name: firm.name,
-          url: siteUrl,
-          telephone: firm.phone,
-          email: firm.email,
-          areaServed: "Pakistan",
-          address: offices.map((office) => ({
-            "@type": "PostalAddress",
-            addressLocality: office.city,
-            streetAddress: office.address,
-            addressCountry: "PK",
-          })),
-        }}
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "LegalService",
+            name: firm.name,
+            url: siteUrl,
+            telephone: firm.phone,
+            email: firm.email,
+            areaServed: "Pakistan",
+            address: offices.map((office) => ({
+              "@type": "PostalAddress",
+              addressLocality: office.city,
+              streetAddress: office.address,
+              addressCountry: "PK",
+            })),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: homeFaqs.map((item) => ({
+              "@type": "Question",
+              name: item.q,
+              acceptedAnswer: { "@type": "Answer", text: item.a },
+            })),
+          },
+        ]}
       />
       <HomePage />
     </>
