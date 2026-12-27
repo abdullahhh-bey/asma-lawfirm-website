@@ -37,7 +37,7 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-forest-deep text-white">
         <div className="absolute inset-0">
           <Image
-            src="/chambers.webp"
+            src="/images/chambers.webp"
             alt="Asma Law Associates chambers"
             fill
             priority
@@ -95,7 +95,7 @@ export function HomePage() {
           <Reveal delay={0.2} className="relative mx-auto h-[340px] w-full max-w-[420px]">
             <div className="absolute inset-6 rounded-full bg-gold/10 blur-3xl" />
             <Image
-              src="/logo.webp"
+              src="/images/logo.webp"
               alt=""
               width={240}
               height={132}
@@ -152,7 +152,7 @@ export function HomePage() {
           <Reveal delay={0.1}>
             <SpotlightCard className="overflow-hidden">
               <Image
-                src="/advocate.jpg"
+                src="/images/advocate.jpg"
                 alt="Advocate Asma Tanveer Randhawa"
                 width={878}
                 height={1024}

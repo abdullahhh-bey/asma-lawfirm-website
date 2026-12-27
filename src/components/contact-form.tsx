@@ -78,103 +78,15 @@ export function ContactForm() {
     return Object.keys(next).length === 0;
   }
 
-  async function deliverFromBrowser(payload: ConsultationPayload, to: string) {
-    const body = {
-      name: payload.name,
-      email: payload.email,
-      phone: payload.phone,
-      country: payload.country,
-      service: payload.service,
-      message: payload.message,
-      _subject: `Consultation: ${payload.service} — ${payload.name}`,
-      _replyto: payload.email,
-      _template: "table",
-      _captcha: "false",
-    };
-
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${to}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(body),
-      });
-      const result = (await response.json().catch(() => null)) as
-        | { success?: string | boolean }
-        | null;
-      if (result?.success === true || result?.success === "true") {
-        return true;
-      }
-    } catch {
-      // Fall through to the hidden form post used when AJAX is blocked.
-    }
-
-    return new Promise<boolean>((resolve) => {
-      const frameName = `consultation-${Date.now()}`;
-      const iframe = document.createElement("iframe");
-      iframe.name = frameName;
-      iframe.title = "Consultation delivery";
-      iframe.setAttribute("aria-hidden", "true");
-      iframe.style.display = "none";
-
-      const mailForm = document.createElement("form");
-      mailForm.method = "POST";
-      mailForm.action = `https://formsubmit.co/${to}`;
-      mailForm.target = frameName;
-      mailForm.acceptCharset = "UTF-8";
-
-      for (const [name, value] of Object.entries(body)) {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = name;
-        input.value = value;
-        mailForm.appendChild(input);
-      }
-
-      let settled = false;
-      const finish = (ok: boolean) => {
-        if (settled) return;
-        settled = true;
-        window.setTimeout(() => {
-          mailForm.remove();
-          iframe.remove();
-        }, 400);
-        resolve(ok);
-      };
-
-      document.body.append(iframe, mailForm);
-      window.setTimeout(() => {
-        iframe.addEventListener("load", () => finish(true));
-        window.setTimeout(() => finish(false), 20000);
-        mailForm.submit();
-      }, 50);
-    });
-  }
-
   async function sendInBackground(payload: ConsultationPayload) {
     try {
-      const response = await fetch("/api/consultation", {
+      await fetch("/api/consultation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        keepalive: true,
       });
-      const result = (await response.json().catch(() => null)) as
-        | {
-            ok?: boolean;
-            channel?: string;
-            to?: string;
-          }
-        | null;
-
-      if (!response.ok || !result?.ok) return;
-      if (result.channel === "browser") {
-        await deliverFromBrowser(payload, result.to || firm.email);
-      }
     } catch {
-      await deliverFromBrowser(payload, firm.email);
+      // The success screen stays visible. The visitor can still use WhatsApp or call.
     }
   }
 

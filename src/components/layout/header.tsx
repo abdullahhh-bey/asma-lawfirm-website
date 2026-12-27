@@ -67,7 +67,7 @@ export function Header() {
         <div className="container-site flex items-center justify-between gap-4 py-3">
           <Link href="/" className="flex items-center gap-3">
             <Image
-              src="/logo.webp"
+              src="/images/logo.webp"
               alt="Asma Law Associates"
               width={120}
               height={66}

@@ -65,7 +65,7 @@ export function SiteLoader() {
           >
             <div className="flex h-[132px] w-[240px] items-center justify-center sm:h-[154px] sm:w-[280px]">
               <Image
-                src="/logo.webp"
+                src="/images/logo.webp"
                 alt="Asma Law Associates"
                 width={280}
                 height={154}

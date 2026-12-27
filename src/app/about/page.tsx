@@ -30,7 +30,7 @@ export default function AboutPage() {
             <FadeContent>
               <div className="mb-8 overflow-hidden rounded-[22px] border border-line bg-white">
                 <FittedImage
-                  src="/media/gavel-book.jpeg"
+                  src="/images/gavel-book.jpeg"
                   alt="Asma Law Associates courtroom advocacy"
                   width={1042}
                   height={695}

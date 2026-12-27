@@ -44,7 +44,7 @@ export const services = [
   {
     title: "Family Law",
     icon: "family",
-    image: "/media/court-marriage.jpeg",
+    image: "/images/court-marriage.jpeg",
     imageWidth: 1600,
     imageHeight: 899,
     imageAlt: "Court marriage consultation for family law matters",
@@ -61,7 +61,7 @@ export const services = [
   {
     title: "Property Law",
     icon: "property",
-    image: "/media/property.jpeg",
+    image: "/images/property.jpeg",
     imageWidth: 940,
     imageHeight: 788,
     imageAlt: "Property and inheritance legal representation",
@@ -78,7 +78,7 @@ export const services = [
   {
     title: "Banking Law",
     icon: "banking",
-    image: "/media/gold-gavel.jpeg",
+    image: "/images/gold-gavel.jpeg",
     imageWidth: 940,
     imageHeight: 788,
     imageAlt: "Banking and court representation by Asma Law Associates",
@@ -95,7 +95,7 @@ export const services = [
   {
     title: "Cyber Crimes",
     icon: "cyber",
-    image: "/media/cyber.jpeg",
+    image: "/images/cyber.jpeg",
     imageWidth: 1024,
     imageHeight: 1024,
     imageAlt: "FIA cyber crime legal support",
@@ -112,7 +112,7 @@ export const services = [
   {
     title: "Age & Name Change (NADRA)",
     icon: "nadra",
-    image: "/media/nadra.jpeg",
+    image: "/images/nadra.jpeg",
     imageWidth: 1125,
     imageHeight: 1406,
     imageAlt: "NADRA birth and death certificate assistance",
@@ -129,7 +129,7 @@ export const services = [
   {
     title: "Custody & Guardianship",
     icon: "custody",
-    image: "/media/custody.jpeg",
+    image: "/images/custody.jpeg",
     imageWidth: 1280,
     imageHeight: 855,
     imageAlt: "Child custody, guardianship, and adoption matters",
@@ -146,7 +146,7 @@ export const services = [
   {
     title: "Immigration Law",
     icon: "immigration",
-    image: "/media/immigration.jpeg",
+    image: "/images/immigration.jpeg",
     imageWidth: 940,
     imageHeight: 660,
     imageAlt: "Immigration, passport, and overseas documentation support",
@@ -163,7 +163,7 @@ export const services = [
   {
     title: "Weapon Law",
     icon: "weapon",
-    image: "/media/gold-gavel.jpeg",
+    image: "/images/gold-gavel.jpeg",
     imageWidth: 940,
     imageHeight: 788,
     imageAlt: "Weapon licence and related legal representation",
@@ -180,7 +180,7 @@ export const services = [
   {
     title: "Bail Law",
     icon: "bail",
-    image: "/media/bail.jpeg",
+    image: "/images/bail.jpeg",
     imageWidth: 1556,
     imageHeight: 1034,
     imageAlt: "Bail applications before Magistrate, Session, and High Courts",
@@ -197,7 +197,7 @@ export const services = [
   {
     title: "Criminal Law",
     icon: "criminal",
-    image: "/media/criminal.jpeg",
+    image: "/images/criminal.jpeg",
     imageWidth: 800,
     imageHeight: 534,
     imageAlt: "Criminal defence and trial representation",
@@ -214,7 +214,7 @@ export const services = [
   {
     title: "Intellectual Property",
     icon: "ip",
-    image: "/media/scales-gavel.jpeg",
+    image: "/images/scales-gavel.jpeg",
     imageWidth: 1024,
     imageHeight: 1024,
     imageAlt: "Intellectual property protection and legal counsel",
@@ -231,7 +231,7 @@ export const services = [
   {
     title: "Company Law",
     icon: "company",
-    image: "/media/gavel-book.jpeg",
+    image: "/images/gavel-book.jpeg",
     imageWidth: 1042,
     imageHeight: 695,
     imageAlt: "Company formation and commercial legal documentation",
@@ -248,7 +248,7 @@ export const services = [
   {
     title: "Drugs Matter Law",
     icon: "drugs",
-    image: "/media/gold-gavel.jpeg",
+    image: "/images/gold-gavel.jpeg",
     imageWidth: 940,
     imageHeight: 788,
     imageAlt: "Narcotics defence before drug courts",
@@ -265,7 +265,7 @@ export const services = [
   {
     title: "Railway Law",
     icon: "railway",
-    image: "/media/gavel-book.jpeg",
+    image: "/images/gavel-book.jpeg",
     imageWidth: 1042,
     imageHeight: 695,
     imageAlt: "Railway service and compensation matters",

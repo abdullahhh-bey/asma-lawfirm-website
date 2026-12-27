@@ -53,7 +53,7 @@ function Scales() {
 
 function Medallion({ intro }: { intro: number }) {
   const group = useRef<THREE.Group>(null);
-  const texture = useTexture("/logo.webp");
+  const texture = useTexture("/images/logo.webp");
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
 

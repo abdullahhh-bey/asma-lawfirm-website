@@ -14,14 +14,14 @@ export type ConsultationFieldErrors = Partial<
   Record<keyof Omit<ConsultationPayload, "website">, string>
 >;
 
-const COUNTRIES = new Set([
+const COUNTRIES = new Set<string>([
   "Pakistan",
   "United Arab Emirates",
   "United Kingdom",
   "Other",
 ]);
 
-const SERVICE_TITLES = new Set(services.map((service) => service.title));
+const SERVICE_TITLES = new Set<string>(services.map((service) => service.title));
 
 export function digitsOnly(value: string) {
   return value.replace(/\D/g, "");

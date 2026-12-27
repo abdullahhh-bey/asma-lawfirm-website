@@ -6,7 +6,13 @@ import {
   parseConsultation,
   type ConsultationPayload,
 } from "@/lib/consultation";
+import { siteUrl } from "@/lib/seo";
 import { firm } from "@/lib/site";
+import dns from "node:dns";
+
+dns.setDefaultResultOrder("ipv4first");
+
+export const maxDuration = 30;
 
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_REQUESTS = 6;
@@ -40,11 +46,24 @@ function isAllowedOrigin(request: Request) {
   }
 }
 
+function requestSiteUrl(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin) return origin.replace(/\/$/, "");
+  const host =
+    request.headers.get("x-forwarded-host") || request.headers.get("host");
+  const proto = request.headers.get("x-forwarded-proto") || "http";
+  if (host) return `${proto}://${host}`;
+  return siteUrl;
+}
+
+function inboxAddress() {
+  return process.env.CONSULTATION_TO_EMAIL || firm.email;
+}
+
 async function sendWithResend(data: ConsultationPayload) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
 
-  const to = process.env.CONSULTATION_TO_EMAIL || firm.email;
   const from =
     process.env.CONSULTATION_FROM_EMAIL ||
     "Asma Law Associates <beth.t@example.com>";
@@ -57,7 +76,7 @@ async function sendWithResend(data: ConsultationPayload) {
     },
     body: JSON.stringify({
       from,
-      to: [to],
+      to: [inboxAddress()],
       reply_to: data.email,
       subject: consultationEmailSubject(data),
       text: consultationEmailText(data),
@@ -67,6 +86,95 @@ async function sendWithResend(data: ConsultationPayload) {
   });
 
   return response.ok;
+}
+
+async function sendWithFlowForm(data: ConsultationPayload) {
+  const response = await fetch(
+    `https://flowform.to/${inboxAddress()}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        country: data.country,
+        service: data.service,
+        message: consultationEmailText(data),
+        _subject: consultationEmailSubject(data),
+        _gotcha: "",
+      }),
+      signal: AbortSignal.timeout(15000),
+    },
+  );
+
+  const result = (await response.json().catch(() => null)) as
+    | { success?: boolean | string; message?: string }
+    | null;
+
+  return result?.success === true || result?.success === "true";
+}
+
+async function sendWithFormSubmit(data: ConsultationPayload, pageUrl: string) {
+  const response = await fetch(
+    `https://formsubmit.co/ajax/${inboxAddress()}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: new URL(pageUrl).origin,
+        Referer: pageUrl,
+      },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        country: data.country,
+        service: data.service,
+        message: consultationEmailText(data),
+        _subject: consultationEmailSubject(data),
+        _replyto: data.email,
+        _template: "table",
+        _captcha: "false",
+        _url: pageUrl,
+      }),
+      signal: AbortSignal.timeout(12000),
+    },
+  );
+
+  const result = (await response.json().catch(() => null)) as
+    | { success?: string | boolean; message?: string }
+    | null;
+
+  return result?.success === true || result?.success === "true";
+}
+
+async function deliverConsultation(data: ConsultationPayload, pageUrl: string) {
+  if (process.env.RESEND_API_KEY) {
+    try {
+      if (await sendWithResend(data)) return true;
+    } catch (error) {
+      console.error("Resend consultation delivery failed", error);
+    }
+  }
+
+  try {
+    if (await sendWithFlowForm(data)) return true;
+  } catch (error) {
+    console.error("FlowForm consultation delivery failed", error);
+  }
+
+  try {
+    if (await sendWithFormSubmit(data, pageUrl)) return true;
+  } catch (error) {
+    console.error("FormSubmit consultation delivery failed", error);
+  }
+
+  return false;
 }
 
 export async function POST(request: Request) {
@@ -115,28 +223,16 @@ export async function POST(request: Request) {
   }
 
   const whatsappUrl = consultationWhatsAppUrl(parsed.data);
+  const pageUrl = `${requestSiteUrl(request)}/contact`;
+  const emailed = await deliverConsultation(parsed.data, pageUrl);
 
-  if (process.env.RESEND_API_KEY) {
-    try {
-      const emailed = await sendWithResend(parsed.data);
-      if (emailed) {
-        return Response.json({
-          ok: true,
-          emailed: true,
-          whatsappUrl,
-          phoneHref: firm.phoneHref,
-        });
-      }
-    } catch (error) {
-      console.error("Consultation email delivery failed", error);
-    }
+  if (!emailed) {
+    console.error("Consultation email was not delivered", inboxAddress());
   }
 
   return Response.json({
     ok: true,
-    emailed: false,
-    channel: "browser",
-    to: process.env.CONSULTATION_TO_EMAIL || firm.email,
+    emailed,
     whatsappUrl,
     phoneHref: firm.phoneHref,
   });

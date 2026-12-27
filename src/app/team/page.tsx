@@ -28,7 +28,7 @@ export default function TeamPage() {
           <FadeContent>
             <SpotlightCard className="overflow-hidden p-3">
               <Image
-                src="/advocate.jpg"
+                src="/images/advocate.jpg"
                 alt="Advocate Asma Tanveer Randhawa"
                 width={878}
                 height={1024}

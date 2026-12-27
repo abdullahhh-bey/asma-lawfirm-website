@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 export function FaintBackdrop({
-  src = "/media/scales-gavel.jpeg",
+  src = "/images/scales-gavel.jpeg",
 }: {
   src?: string;
 }) {
