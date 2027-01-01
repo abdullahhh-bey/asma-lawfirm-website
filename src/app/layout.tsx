@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <Header />
-          <main id="main" className="relative z-10 flex-1 overflow-x-clip">
+          <main id="main" className="relative z-10 flex-1">
             {children}
           </main>
           <Footer />

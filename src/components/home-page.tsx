@@ -3,13 +3,14 @@
 import { CommitmentSection } from "@/components/commitment-section";
 import { CommonQuestions } from "@/components/common-questions";
 import { ContactForm } from "@/components/contact-form";
+import { FittedImage } from "@/components/fitted-image";
 import { Reveal } from "@/components/motion/reveal";
 import BlurText from "@/components/react-bits/BlurText";
 import FadeContent from "@/components/react-bits/FadeContent";
 import Magnet from "@/components/react-bits/Magnet";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import { Button } from "@/components/ui/button";
-import { firm, services, testimonials } from "@/lib/site";
+import { firm, services } from "@/lib/site";
 import { slugify } from "@/lib/utils";
 import {
   ArrowRight,
@@ -22,7 +23,7 @@ import {
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useLanguage } from "@/components/providers";
 
 const HeroEmblem = dynamic(
@@ -32,10 +33,11 @@ const HeroEmblem = dynamic(
 
 export function HomePage() {
   const { lang } = useLanguage();
+  const [emblemReady, setEmblemReady] = useState(false);
 
   return (
     <>
-      <section className="relative overflow-hidden bg-forest-deep text-white">
+      <section className="relative overflow-x-visible overflow-y-hidden bg-forest-deep text-white">
         <div className="absolute inset-0">
           <Image
             src="/images/chambers.webp"
@@ -93,17 +95,22 @@ export function HomePage() {
               </div>
             </Reveal>
           </div>
-          <Reveal delay={0.2} className="relative mx-auto h-[340px] w-full max-w-[420px]">
-            <div className="absolute inset-6 rounded-full bg-gold/10 blur-3xl" />
-            <Image
-              src="/images/logo.webp"
-              alt=""
-              width={240}
-              height={132}
-              className="absolute inset-0 m-auto h-auto w-[62%] object-contain"
-            />
-            <div className="absolute inset-0">
-              <HeroEmblem />
+          <Reveal delay={0.2} className="hero-emblem">
+            <div className="hero-emblem-glow" />
+            {emblemReady ? null : (
+              <Image
+                src="/images/logo-emblem.png"
+                alt="Asma Law Associates emblem"
+                width={1096}
+                height={646}
+                className="hero-emblem-fallback"
+                priority
+              />
+            )}
+            <div
+              className={`hero-emblem-canvas${emblemReady ? " is-ready" : ""}`}
+            >
+              <HeroEmblem onReady={() => setEmblemReady(true)} />
             </div>
           </Reveal>
         </div>
@@ -195,21 +202,34 @@ export function HomePage() {
               individuals, families, and enterprises.
             </p>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {services.slice(0, 6).map((service, index) => (
-              <FadeContent key={service.title} delay={index * 0.05}>
-                <SpotlightCard className="h-full">
+              <FadeContent key={service.title} delay={index * 0.06}>
+                <SpotlightCard className="practice-card h-full">
                   <Link
                     href={`/services/${slugify(service.title)}`}
-                    className="flex h-full flex-col p-7"
+                    className="flex h-full flex-col"
                   >
-                    <h3 className="display text-[1.7rem]">{service.title}</h3>
-                    <p className="mt-3 flex-1 text-[15px] leading-7 text-muted">
-                      {service.summary}
-                    </p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage">
-                      Learn more <ArrowRight size={16} />
-                    </span>
+                    <div className="practice-card-media">
+                      <FittedImage
+                        src={service.image}
+                        alt={service.imageAlt}
+                        width={service.imageWidth}
+                        height={service.imageHeight}
+                        fillBox
+                        fit="cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 360px"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
+                      <h3 className="display text-[1.65rem]">{service.title}</h3>
+                      <p className="mt-3 flex-1 text-[15px] leading-7 text-muted">
+                        {service.summary}
+                      </p>
+                      <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage">
+                        Learn more <ArrowRight size={16} />
+                      </span>
+                    </div>
                   </Link>
                 </SpotlightCard>
               </FadeContent>
@@ -224,35 +244,6 @@ export function HomePage() {
       </section>
 
       <CommitmentSection />
-
-      <section className="section pt-0">
-        <div className="container-site">
-          <div>
-            <Reveal>
-              <p className="eyebrow">Client Testimonials</p>
-              <h2 className="display display-lg mt-4">Reviews From Our Clients</h2>
-            </Reveal>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {testimonials.map((item, index) => (
-                <FadeContent key={item.name} delay={index * 0.05}>
-                  <SpotlightCard className="h-full p-7">
-                  <article
-                    dir={item.urdu ? "rtl" : "ltr"}
-                    lang={item.urdu ? "ur" : "en"}
-                  >
-                    <p className="text-[15px] leading-8">“{item.quote}”</p>
-                    <div className="mt-6 border-t border-line pt-4">
-                      <h3 className="font-semibold text-forest">{item.name}</h3>
-                      <p className="text-sm text-sage">{item.meta}</p>
-                    </div>
-                  </article>
-                  </SpotlightCard>
-                </FadeContent>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <CommonQuestions />
 
